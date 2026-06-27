@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>3D HUB - Biblioteca e Impresión 3D</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:#f4f6f8;
+
+}
+
+header{
+
+background:#111827;
+color:white;
+padding:20px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+
+font-size:28px;
+
+}
+
+header button{
+
+background:#2563eb;
+color:white;
+border:none;
+padding:12px 18px;
+cursor:pointer;
+border-radius:8px;
+font-size:15px;
+
+}
+
+header button:hover{
+
+background:#1d4ed8;
+
+}
+
+.hero{
+
+background:linear-gradient(90deg,#2563eb,#3b82f6);
+padding:40px;
+text-align:center;
+color:white;
+
+}
+
+.hero h2{
+
+font-size:35px;
+margin-bottom:15px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+.search{
+
+padding:30px;
+display:flex;
+justify-content:center;
+
+}
+
+.search input{
+
+width:600px;
+max-width:90%;
+padding:15px;
+font-size:18px;
+border-radius:10px;
+border:1px solid #ccc;
+
+}
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+padding:30px;
+
+}
+
+.card{
+
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+
+}
+
+.card img{
+
+width:100%;
+height:220px;
+object-fit:cover;
+
+}
+
+.card-body{
+
+padding:20px;
+
+}
+
+.card h3{
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+color:#555;
+margin-bottom:15px;
+
+}
+
+.btn{
+
+padding:12px;
+width:100%;
+background:#16a34a;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+
+}
+
+.btn:hover{
+
+background:#15803d;
+
+}
+
+.upload{
+
+background:white;
+padding:30px;
+margin:30px;
+border-radius:15px;
+
+}
+
+.upload h2{
+
+margin-bottom:20px;
+
+}
+
+.upload input{
+
+margin-bottom:15px;
+width:100%;
+padding:10px;
+
+}
+
+.upload button{
+
+padding:12px 20px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+
+}
+
+.modal{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+
+display:none;
+justify-content:center;
+align-items:center;
+
+}
+
+.modal-content{
+
+background:white;
+padding:30px;
+border-radius:15px;
+width:420px;
+max-width:95%;
+
+}
+
+.modal h2{
+
+margin-bottom:20px;
+
+}
+
+.modal select,
+.modal textarea,
+.modal input{
+
+width:100%;
+padding:10px;
+margin-bottom:15px;
+
+}
+
+.close{
+
+background:red;
+color:white;
+padding:10px;
+border:none;
+margin-top:10px;
+cursor:pointer;
+
+}
+
+.confirm{
+
+background:#16a34a;
+color:white;
+padding:10px;
+border:none;
+cursor:pointer;
+
+}
+
+footer{
+
+background:#111827;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h1>MIL Y UNA VEZ</h1>
+
+<button onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">
+Subir Modelo
+</button>
+
+</header>
+
+<section class="hero">
+
+<h2>Biblioteca de Modelos 3D</h2>
+
+<p>Sube, comparte y solicita la impresión con nuestros socios certificados.</p>
+
+</section>
+
+<div class="search">
+
+<input type="text" id="search" placeholder="Buscar modelos...">
+
+</div>
+
+<section class="grid" id="library">
+
+<div class="card">
+
+<img src="https://fbi.cults3d.com/uploaders/13637323/illustration-file/472b05fc-eed5-4f89-aa22-5a92e6f3cb33/16d32ac1803149587ebdb61752d39bbd_display_large.JPG">
+
+<div class="card-body">
+
+<h3>Engranaje Industrial</h3>
+
+<p>Material recomendado: PLA</p>
+
+<button class="btn" onclick="openModal('Engranaje Industrial')">
+Solicitar Impresión
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqa8qH1vOdn5Hc66eklF-drUTuBNm6lrONcg&s">
+
+<div class="card-body">
+
+<h3>Figura Robot</h3>
+
+<p>Ideal para resina.</p>
+
+<button class="btn" onclick="openModal('Figura Robot')">
+Solicitar Impresión
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="data:image/jpeg;base64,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">
+
+<div class="card-body">
+
+<h3>Soporte para Celular</h3>
+
+<p>Uso doméstico.</p>
+
+<button class="btn" onclick="openModal('Soporte para Celular')">
+Solicitar Impresión
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="upload" id="upload">
+
+<h2>Subir nuevo modelo</h2>
+
+<input type="text" placeholder="Nombre del modelo">
+
+<input type="text" placeholder="Descripción">
+
+<input type="file">
+
+<button onclick="alert('Modelo enviado correctamente (Demo).')">
+
+Publicar Modelo
+
+</button>
+
+</section>
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<h2>Solicitar impresión</h2>
+
+<p id="modelo"></p>
+
+<select>
+
+<option>Seleccionar socio</option>
+
+<option>Print3D Colombia</option>
+
+<option>Maker Factory</option>
+
+<option>3D Express</option>
+
+<option>Print Labs</option>
+
+</select>
+
+<select>
+
+<option>PLA</option>
+
+<option>PETG</option>
+
+<option>ABS</option>
+
+<option>Resina</option>
+
+<option>Nylon</option>
+
+</select>
+
+<input type="number" placeholder="Cantidad" value="1">
+
+<textarea placeholder="Comentarios"></textarea>
+
+<button class="confirm" onclick="pedido()">
+
+Enviar Pedido
+
+</button>
+
+<button class="close" onclick="closeModal()">
+
+Cancelar
+
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 3D HUB | Plataforma de impresión colaborativa
+
+</footer>
+
+<script>
+
+let modeloSeleccionado="";
+
+function openModal(nombre){
+
+modeloSeleccionado=nombre;
+
+document.getElementById("modelo").innerHTML=
+"<b>Modelo:</b> "+nombre;
+
+document.getElementById("modal").style.display="flex";
+
+}
+
+function closeModal(){
+
+document.getElementById("modal").style.display="none";
+
+}
+
+function pedido(){
+
+alert("Solicitud enviada correctamente.\n\nModelo: "+modeloSeleccionado+"\n\nNuestro socio recibirá la solicitud.");
+
+closeModal();
+
+}
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let filtro=this.value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let texto=card.innerText.toLowerCase();
+
+card.style.display=texto.includes(filtro)?"block":"none";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
